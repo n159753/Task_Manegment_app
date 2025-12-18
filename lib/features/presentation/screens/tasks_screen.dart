@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:tasky/core/colors/colors.dart';
+import 'package:tasky/features/data/model/tasks_model.dart';
+import 'package:tasky/features/presentation/screens/add_task_screen.dart';
+import 'package:tasky/features/presentation/screens/task_details_screen.dart';
+import 'package:tasky/features/presentation/widgets/appbar_widget.dart';
+import 'package:tasky/features/presentation/widgets/list_view_widget.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+class TasksScreen extends StatefulWidget {
+  const TasksScreen({super.key});
+
+  @override
+  State<TasksScreen> createState() => _TasksScreenState();
+}
+
+class _TasksScreenState extends State<TasksScreen> {
+  final String userId = FirebaseAuth.instance.currentUser!.uid;
+  final box = GetStorage();
+
+  DateTime parseDate(dynamic date) {
+    if (date is Timestamp) return date.toDate();
+    if (date is String) return DateTime.tryParse(date) ?? DateTime.now();
+    return DateTime.now();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Stream<QuerySnapshot> _tasksStream = FirebaseFirestore.instance
+        .collection('tasks')
+        .where('userId', isEqualTo: userId)
+        .snapshots();
+
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundColor,
+        appBar: AppBarWidget(
+          title: "Taskly",
+          bottom: const TabBar(
+            indicatorColor: Colors.white,
+            indicatorWeight: 3,
+            labelColor: Colors.white,
+            unselectedLabelColor: AppColors.textColor,
+            tabs: [
+              Tab(text: 'All'),
+              Tab(text: 'Completed'),
+              Tab(text: 'Pending'),
+            ],
+          ),
+        ),
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.only(bottom: 40),
+          child: FloatingActionButton(
+            backgroundColor: AppColors.primaryColor,
+            shape: const CircleBorder(),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddTaskScreen()),
+              );
+            },
+            child: const Icon(Icons.add, color: Colors.black),
+          ),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+        body: StreamBuilder<QuerySnapshot>(
+          stream: _tasksStream,
+          builder: (context, snapshot) {
+            List<Tasks> allTasks = [];
+
+            if (snapshot.hasError) {
+              return const Center(child: Text("Something went wrong"));
+            }
+
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              //fetch tasks from cach while waiting to download from FireStore
+              final cachedTasks = (box.read('cachedTasks') ?? [])
+                  .map<Tasks>((t) => Tasks.fromMap(t))
+                  .toList();
+
+              if (cachedTasks.isEmpty) {
+                return const Center(child: CircularProgressIndicator(color: AppColors.primaryColor,));
+              }
+
+              allTasks = cachedTasks;
+            } else if (snapshot.hasData) {
+              allTasks = snapshot.data!.docs.map((doc) {
+                final data = doc.data()! as Map<String, dynamic>;
+                return Tasks(
+                  data['title'],
+                  data['description'],
+                  parseDate(data['date']),
+                  data['userId'],
+                  data['isDone'] ?? false,
+                  data['level'] ?? "Medium",
+                  doc.id,
+                );
+              }).toList();
+
+              //Update cach after fetching data from FireStore
+              box.write('cachedTasks', allTasks.map((t) => t.toMap()).toList());
+              print("Tasks saved to cache: ${allTasks.length}");
+            }
+
+            return TabBarView(
+              children: [
+                //all list
+                ListView(
+                  children: allTasks.map((task) {
+                    return ListViewWidget(
+                      title: task.title,
+                      description: task.description,
+                      date: task.date,
+                      docId: task.docId,
+                      isDone: task.isDone,
+                      level: task.level,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TaskDetailsScreen(task: task),
+                          ),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+                // completed list
+                ListView(
+                  children: allTasks.where((task) => task.isDone).map((task) {
+                    return ListViewWidget(
+                      title: task.title,
+                      description: task.description,
+                      date: task.date,
+                      docId: task.docId,
+                      isDone: task.isDone,
+                      level: task.level,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TaskDetailsScreen(task: task),
+                          ),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+                // pending list
+                ListView(
+                  children:
+                      allTasks.where((task) => !task.isDone).map((task) {
+                    return ListViewWidget(
+                      title: task.title,
+                      description: task.description,
+                      date: task.date,
+                      docId: task.docId,
+                      isDone: task.isDone,
+                      level: task.level,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TaskDetailsScreen(task: task),
+                          ),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
