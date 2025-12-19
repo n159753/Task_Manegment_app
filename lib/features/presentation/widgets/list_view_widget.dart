@@ -57,7 +57,7 @@ class _ListViewWidgetState extends State<ListViewWidget> {
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         decoration: BoxDecoration(
-          color: Colors.grey[900],
+          color:  Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -65,7 +65,7 @@ class _ListViewWidgetState extends State<ListViewWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Checkbox(
-              activeColor: AppColors.primaryColor,
+              activeColor: Theme.of(context).primaryColor,
               value: isChecked,
               onChanged: (bool? value) {
                 if (value != null) toggleIsDone(value);
@@ -83,7 +83,7 @@ class _ListViewWidgetState extends State<ListViewWidget> {
                           text: widget.title!,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: Colors.white,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
 
                       Spacer(),
@@ -105,9 +105,12 @@ class _ListViewWidgetState extends State<ListViewWidget> {
                       text:
                           "${widget.date!.day}/${widget.date!.month}/${widget.date!.year}",
                       fontSize: 14,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
                   if (widget.description != null)
-                    TextWidget(text: widget.description!, fontSize: 14),
+                    TextWidget(text: widget.description!, 
+                    fontSize: 14,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,),
                 ],
               ),
             ),

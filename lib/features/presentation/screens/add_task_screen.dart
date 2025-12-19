@@ -51,7 +51,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   Widget build(BuildContext context) {
     final TaskService _taskService = TaskService();
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBarWidget(
         title: widget.task == null ? "Add Task" : "Edit Task",
       ),
@@ -187,7 +187,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                                   content: TextWidget(
                                     text: "Task added successfully",
                                   ),
-                                  backgroundColor: AppColors.primaryColor,
+                                  backgroundColor:Colors.green,
                                 ),
                               );
                             } else {
@@ -204,7 +204,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                                   content: TextWidget(
                                     text: "Task updated successfully",
                                   ),
-                                  backgroundColor: AppColors.primaryColor,
+                                  backgroundColor:Colors.green,
                                 ),
                               );
                             }

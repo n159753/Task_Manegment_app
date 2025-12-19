@@ -22,7 +22,7 @@ class ButtonWidget extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: backgroundColor ?? AppColors.primaryColor,
+        backgroundColor: backgroundColor ?? Theme.of(context).primaryColor,
         minimumSize: size ?? const Size(358, 48),
         maximumSize: size ?? const Size(480, 48),
       ),

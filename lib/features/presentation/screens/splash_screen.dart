@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Text("Taskly"),
               style: TextStyle(
                 fontFamily: 'Spline Sans',
-                color: Colors.white,
+                color: Theme.of(context).textTheme.bodyLarge?.color,
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
               ),
@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
       splashIconSize: 500,
       splashTransition: SplashTransition.fadeTransition,
       pageTransitionType: PageTransitionType.fade,
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       nextScreen: nextScreen,
     );
   }

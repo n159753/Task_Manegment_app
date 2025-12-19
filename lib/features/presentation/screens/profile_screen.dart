@@ -49,13 +49,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBarWidget(
         title: "Profile",
       ),
       body: isLoading
-          ? const Center(
-              child: CircularProgressIndicator(color: AppColors.primaryColor),
+          ?  Center(
+              child: CircularProgressIndicator(color: Theme.of(context).primaryColor),
             )
           : Padding(
               padding: const EdgeInsets.all(20),
@@ -66,19 +66,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     text: 'Name',
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                   const SizedBox(height: 8),
-                  TextWidget(text: name, fontSize: 16, color: Colors.white),
+                  TextWidget(text: name, fontSize: 16, color: Theme.of(context).textTheme.bodyLarge?.color),
                   const SizedBox(height: 20),
                   TextWidget(
                     text: 'Email',
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                   const SizedBox(height: 8),
-                  TextWidget(text: email, fontSize: 16, color: Colors.white),
+                  TextWidget(text: email, fontSize: 16, color: Theme.of(context).textTheme.bodyLarge?.color),
                   const Spacer(),
                   Center(
                     child: ButtonWidget(

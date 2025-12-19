@@ -16,11 +16,11 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       centerTitle: true,
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       title: Text(
         title,
         style: TextStyle(
-          color: Colors.white,
+          color: Theme.of(context).textTheme.bodyLarge?.color,
           fontFamily: 'Spline Sans',
           fontSize: fontsize ?? 18,
           fontWeight: FontWeight.w500,

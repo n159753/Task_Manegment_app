@@ -20,9 +20,9 @@ class LevelButton extends StatelessWidget {
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
         backgroundColor: isSelected
-            ? AppColors.secondaryColor
-            : AppColors.backgroundColor,
-        side: const BorderSide(color: AppColors.secondaryColor),
+            ? Theme.of(context).secondaryHeaderColor
+            : Theme.of(context).scaffoldBackgroundColor,
+        side:  BorderSide(color: Theme.of(context).scaffoldBackgroundColor),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: TextWidget(text: leveltxt),

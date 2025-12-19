@@ -15,7 +15,7 @@ class NavbarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.backgroundColor,
+      color: Theme.of(context).scaffoldBackgroundColor,
       height: 70,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -47,11 +47,11 @@ class NavbarWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: isSelected ? Colors.white : AppColors.textColor),
+          Icon(icon, color: isSelected ? AppColors.primaryColor : AppColors.textColor),
           const SizedBox(height: 4),
           TextWidget(
             text: label,
-            color: isSelected ? Colors.white : AppColors.textColor,
+            color: isSelected ? AppColors.primaryColor : AppColors.textColor,
             fontSize: 12,
           ),
           const SizedBox(height: 4),

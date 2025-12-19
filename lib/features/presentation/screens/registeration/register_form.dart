@@ -121,9 +121,9 @@ class _RegFormState extends State<RegistrationForm> {
                     ),
 
                     isLoading
-                        ? const Center(
+                        ?  Center(
                             child: CircularProgressIndicator(
-                              color: AppColors.primaryColor,
+                              color: Theme.of(context).primaryColor,
                             ),
                           )
                         : ButtonWidget(

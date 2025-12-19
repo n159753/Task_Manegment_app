@@ -139,9 +139,9 @@ class _RegFormState extends State<LoginForm> {
                       child: TextWidget(text: "Forgot Password?",fontSize: 16,)),
 
                     isLoading
-                        ? const Center(
+                        ?  Center(
                             child: CircularProgressIndicator(
-                              color: AppColors.primaryColor,
+                              color:  Theme.of(context).primaryColor,
                             ),
                           )
                         : ButtonWidget(

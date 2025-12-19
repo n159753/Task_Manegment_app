@@ -51,12 +51,12 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
             onTap: widget.onTap,
             style: TextStyle(
               fontSize: 16,
-              color: AppColors.textColor,
+              color: Theme.of(context).textTheme.bodyMedium?.color,
               fontFamily: 'Spline Sans',
             ),
             decoration: InputDecoration(
               filled: true,
-              fillColor: AppColors.secondaryColor,
+              fillColor: Theme.of(context).secondaryHeaderColor,
               errorText: widget.errorText,
               errorStyle: TextStyle(
                 fontSize: 9,
@@ -73,7 +73,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
               suffixIcon: widget.isPassword
                   ? IconButton(
                       iconSize: 20,
-                      color: AppColors.textColor,
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
                       onPressed: () {
                         setState(() {
                           obscureTextState = !obscureTextState;

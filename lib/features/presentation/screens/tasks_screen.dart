@@ -41,13 +41,13 @@ class _TasksScreenState extends State<TasksScreen> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBarWidget(
           title: "Taskly",
-          bottom: const TabBar(
-            indicatorColor: Colors.white,
+          bottom:  TabBar(
+            indicatorColor: Theme.of(context).textTheme.bodyLarge?.color,
             indicatorWeight: 3,
-            labelColor: Colors.white,
+            labelColor: Theme.of(context).textTheme.bodyLarge?.color,
             unselectedLabelColor: AppColors.textColor,
             tabs: [
               Tab(text: 'All'),
@@ -59,7 +59,7 @@ class _TasksScreenState extends State<TasksScreen> {
         floatingActionButton: Padding(
           padding: const EdgeInsets.only(bottom: 40),
           child: FloatingActionButton(
-            backgroundColor: AppColors.primaryColor,
+            backgroundColor: Theme.of(context).primaryColor,
             shape: const CircleBorder(),
             onPressed: () {
               Navigator.push(
@@ -90,9 +90,9 @@ class _TasksScreenState extends State<TasksScreen> {
                   .toList();
 
               if (cachedTasks.isEmpty) {
-                return const Center(
+                return  Center(
                   child: CircularProgressIndicator(
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).primaryColor,
                   ),
                 );
               }

@@ -18,7 +18,7 @@ class TaskDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final TaskService _taskService = TaskService();
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: AppBarWidget(title: "Task details"),
 
@@ -42,14 +42,14 @@ class TaskDetailsScreen extends StatelessWidget {
                   TextWidget(
                     text: "Completed",
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
 
                   Spacer(),
                   task.isDone == true
                       ? Icon(
                           Icons.check_circle_outline,
-                          color: AppColors.primaryColor,
+                          color: Theme.of(context).primaryColor,
                           size: 24,
                         )
                       : Icon(
@@ -63,7 +63,7 @@ class TaskDetailsScreen extends StatelessWidget {
               TextWidget(
                 text: task.description,
                 fontSize: 16,
-                color: Colors.white,
+                color: Theme.of(context).textTheme.bodyLarge?.color,
               ),
 
               Row(
@@ -71,14 +71,14 @@ class TaskDetailsScreen extends StatelessWidget {
                   TextWidget(
                     text: "Due Date:",
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                   Spacer(),
                   TextWidget(
                     text:
                         "${task.date.day}/${task.date.month}/${task.date.year}",
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                 ],
               ),
@@ -88,7 +88,7 @@ class TaskDetailsScreen extends StatelessWidget {
                   TextWidget(
                     text: "Priority",
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                   Spacer(),
                   Icon(
@@ -107,7 +107,7 @@ class TaskDetailsScreen extends StatelessWidget {
                 children: [
                   ButtonWidget(
                     btntxt: "Edit",
-                    backgroundColor: AppColors.secondaryColor,
+                    backgroundColor: Theme.of(context).secondaryHeaderColor,
                     textColor: Colors.white,
                     size: const Size(95, 48),
                     onPressed: () async {
@@ -179,7 +179,7 @@ class TaskDetailsScreen extends StatelessWidget {
                             ButtonWidget(
                               onPressed: () => Navigator.pop(context, false),
                               btntxt: 'Cancle',
-                              backgroundColor: AppColors.backgroundColor,
+                              backgroundColor: AppColors.secondaryColor,
                               textColor: Colors.white,
                             ),
                             ButtonWidget(
