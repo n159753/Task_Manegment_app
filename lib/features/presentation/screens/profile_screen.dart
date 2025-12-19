@@ -10,6 +10,7 @@ import 'package:tasky/features/presentation/widgets/text_widget.dart';
 import 'package:tasky/features/presentation/screens/tasks_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
+
   const ProfileScreen({super.key,});
 
   @override
@@ -80,6 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 8),
                   TextWidget(text: email, fontSize: 16, color: Theme.of(context).textTheme.bodyLarge?.color),
                   const Spacer(),
+
                   Center(
                     child: ButtonWidget(
                       btntxt: "Log Out",

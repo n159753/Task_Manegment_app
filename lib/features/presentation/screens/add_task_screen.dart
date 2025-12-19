@@ -46,6 +46,16 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           "${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}";
     }
   }
+  @override
+void dispose() {
+  _titleController.dispose();
+  _descriptionController.dispose();
+  _dateController.dispose();
+  
+  super.dispose();
+}
+
+
 
   @override
   Widget build(BuildContext context) {
