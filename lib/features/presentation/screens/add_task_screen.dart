@@ -8,12 +8,13 @@ import 'package:tasky/features/presentation/widgets/button_widget.dart';
 import 'package:tasky/features/presentation/widgets/level_button.dart';
 import 'package:tasky/features/presentation/widgets/text_form_field_widget.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:tasky/features/presentation/widgets/text_widget.dart';
 
 class AddTaskScreen extends StatefulWidget {
   //fetch data from TaskDetailsScreen to be edited
   final Tasks? task;
 
-  const AddTaskScreen({super.key, this.task});
+  AddTaskScreen({super.key, this.task});
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
@@ -23,6 +24,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _dateController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   DateTime? selectedDate;
   String selectedLevel = "Medium";
@@ -56,142 +58,178 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            spacing: 20,
-            children: [
-              TextFormFieldWidget(
-                controler: _titleController,
-                hintText: "Task Title",
-              ),
-
-
-              TextFormFieldWidget(
-                controler: _descriptionController,
-                hintText: "Description",
-                isDescription: true,
-              ),
-
-
-
-              TextFormFieldWidget(
-                controler: _dateController,
-                hintText: "Due Date",
-                readOnly: true,
-                onTap: () async {
-                  selectedDate = await showDatePicker(
-                    context: context,
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2100),
-                  );
-
-                  if (selectedDate != null) {
-                    _dateController.text =
-                        "${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}";
-                  }
-                },
-              ),
-
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                spacing: 20,
                 children: [
-                  LevelButton(
-                    leveltxt: "High",
-                    isSelected: selectedLevel == "High",
-                    onTap: () {
-                      setState(() => selectedLevel = "High");
-                    },
-                  ),
-                  LevelButton(
-                    leveltxt: "Medium",
-                    isSelected: selectedLevel == "Medium",
-                    onTap: () {
-                      setState(() => selectedLevel = "Medium");
-                    },
-                  ),
-                  LevelButton(
-                    leveltxt: "Low",
-                    isSelected: selectedLevel == "Low",
-                    onTap: () {
-                      setState(() => selectedLevel = "Low");
-                    },
-                  ),
-                  Spacer(),
-                ],
-              ),
-
-              Row(
-                children: [
-                  ButtonWidget(
-                    btntxt: "Cancel",
-                    backgroundColor: AppColors.secondaryColor,
-                    textColor: Colors.white,
-                    size: const Size(100, 48),
-                    onPressed: () {
-                      Navigator.pop(context);
-                    }
+                  TextFormFieldWidget(
+                    controler: _titleController,
+                    hintText: "Task Title",
                   ),
 
-                  Spacer(),
+                  TextFormFieldWidget(
+                    controler: _descriptionController,
+                    hintText: "Description",
+                    isDescription: true,
+                  ),
 
-                  ButtonWidget(                    
-                    btntxt: "Save",
-                    size: const Size(95, 48),
-                    onPressed: () async {
-                      if (_titleController.text.isEmpty ||
-                          _descriptionController.text.isEmpty ||
-                          selectedDate == null)
-                        return;
-                  
-                      final user = FirebaseAuth.instance.currentUser;
-                      if (user == null) return;
-                  
-                      final TaskService _taskService = TaskService();
-                  
-                      try {
-                        if (widget.task == null) {
-                          await _taskService.addTask(
-                            title: _titleController.text,
-                            description: _descriptionController.text,
-                            date: selectedDate!,
-                            userId: user.uid,
-                            level: selectedLevel,
-                          );
-                  
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Task added successfully"),
+                  TextFormFieldWidget(
+                    controler: _dateController,
+                    hintText: "Due Date",
+                    readOnly: true,
+                    onTap: () async {
+                      selectedDate = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2025),
+                        lastDate: DateTime(2100),
+                        builder: (context, child) {
+                          return Theme(
+                            data: Theme.of(context).copyWith(
+                              colorScheme: ColorScheme.dark(
+                                primary: AppColors.primaryColor,
+                                onPrimary: Colors.white,
+                                onSurface: Colors.white,
+                              ),
+                              dialogTheme: DialogThemeData(
+                                backgroundColor: AppColors.secondaryColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    16,
+                                  ),
+                                ),
+                              ),
                             ),
+                            child: child!,
                           );
-                        } else {
-                          await _taskService.updateTask(
-                            docId: widget.task!.docId!,
-                            title: _titleController.text,
-                            description: _descriptionController.text,
-                            date: selectedDate!,
-                            level: selectedLevel,
-                          );
-                  
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Task updated successfully"),
-                            ),
-                          );
-                        }
-                  
-                        Navigator.popUntil(context, (route) => route.isFirst);
-                      } catch (e) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Failed to save task: $e")),
-                        );
+                        },
+                      );
+
+                      if (selectedDate != null) {
+                        _dateController.text =
+                            "${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}";
                       }
                     },
                   ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      LevelButton(
+                        leveltxt: "High",
+                        isSelected: selectedLevel == "High",
+                        onTap: () {
+                          setState(() => selectedLevel = "High");
+                        },
+                      ),
+                      LevelButton(
+                        leveltxt: "Medium",
+                        isSelected: selectedLevel == "Medium",
+                        onTap: () {
+                          setState(() => selectedLevel = "Medium");
+                        },
+                      ),
+                      LevelButton(
+                        leveltxt: "Low",
+                        isSelected: selectedLevel == "Low",
+                        onTap: () {
+                          setState(() => selectedLevel = "Low");
+                        },
+                      ),
+                      Spacer(),
+                    ],
+                  ),
+
+                  Row(
+                    children: [
+                      ButtonWidget(
+                        btntxt: "Cancel",
+                        backgroundColor: AppColors.secondaryColor,
+                        textColor: Colors.white,
+                        size: const Size(100, 48),
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+
+                      Spacer(),
+
+                      ButtonWidget(
+                        btntxt: "Save",
+                        size: const Size(95, 48),
+                        onPressed: () async {
+                          if (!_formKey.currentState!.validate()) return;
+                          if (_titleController.text.isEmpty ||
+                              _descriptionController.text.isEmpty ||
+                              selectedDate == null)
+                            return;
+
+                          final user = FirebaseAuth.instance.currentUser;
+                          if (user == null) return;
+
+                          final TaskService _taskService = TaskService();
+
+                          try {
+                            if (widget.task == null) {
+                              await _taskService.addTask(
+                                title: _titleController.text,
+                                description: _descriptionController.text,
+                                date: selectedDate!,
+                                userId: user.uid,
+                                level: selectedLevel,
+                              );
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: TextWidget(
+                                    text: "Task added successfully",
+                                  ),
+                                  backgroundColor: AppColors.primaryColor,
+                                ),
+                              );
+                            } else {
+                              await _taskService.updateTask(
+                                docId: widget.task!.docId!,
+                                title: _titleController.text,
+                                description: _descriptionController.text,
+                                date: selectedDate!,
+                                level: selectedLevel,
+                              );
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: TextWidget(
+                                    text: "Task updated successfully",
+                                  ),
+                                  backgroundColor: AppColors.primaryColor,
+                                ),
+                              );
+                            }
+
+                            Navigator.popUntil(
+                              context,
+                              (route) => route.isFirst,
+                            );
+                          } catch (e) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: TextWidget(
+                                  text: "Failed to save task: $e",
+                                ),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
       ),

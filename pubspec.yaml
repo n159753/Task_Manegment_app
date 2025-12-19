@@ -46,6 +46,7 @@ dependencies:
   hive_flutter: ^1.1.0
   path_provider: ^2.0.17
   cloud_firestore: ^6.1.1
+  flutter_screenutil: ^5.9.3
 
 
 dev_dependencies:
@@ -59,7 +60,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -97,6 +98,14 @@ flutter:
         - asset: assets/fonts/Poppinsfont/Poppins-Medium.otf
           weight: 500
         - asset: assets/fonts/Poppinsfont/Poppins-Bold.otf
+          weight: 700
+    - family: Spline Sans
+      fonts:
+        - asset: assets/fonts/spline_sans_font/SplineSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/spline_sans_font/SplineSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/spline_sans_font/SplineSans-Bold.ttf
           weight: 700
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic

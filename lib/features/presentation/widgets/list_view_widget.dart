@@ -107,7 +107,7 @@ class _ListViewWidgetState extends State<ListViewWidget> {
                       fontSize: 14,
                     ),
                   if (widget.description != null)
-                    TextWidget(text: widget.description!, fontSize: 14,),
+                    TextWidget(text: widget.description!, fontSize: 14),
                 ],
               ),
             ),

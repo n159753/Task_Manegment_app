@@ -13,7 +13,7 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
 
-      appBar: AppBarWidget(title: "Welcome to Taskly"),
+      appBar: AppBarWidget(title: "Welcome to Taskly", fontsize: 25),
 
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),

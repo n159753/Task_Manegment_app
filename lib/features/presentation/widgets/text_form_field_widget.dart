@@ -6,27 +6,22 @@ class TextFormFieldWidget extends StatefulWidget {
   final IconData? textfielicon;
   final bool isPassword;
   final TextEditingController controler;
-  final TextInputType? keyboardType;
-  final List<TextInputFormatter>? inputFormatters;
   final String hintText;
   final String? errorText;
   final bool readOnly;
   final VoidCallback? onTap;
-final bool  isDescription;
-
+  final bool isDescription;
 
   const TextFormFieldWidget({
     super.key,
     this.textfielicon,
     this.isPassword = false,
     required this.controler,
-    this.keyboardType,
-    this.inputFormatters,
     required this.hintText,
     this.errorText,
     this.readOnly = false,
     this.onTap,
-    this.isDescription=false,
+    this.isDescription = false,
   });
 
   @override
@@ -43,21 +38,21 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SizedBox(
-          height:widget.isDescription ? 144:56,
+          height: widget.isDescription ? 144 : 56,
           width: 358,
           child: TextFormField(
-           maxLines: widget.isDescription ? 5 :1,
-           minLines: widget.isDescription ? 5 :1,
+            maxLines: widget.isDescription ? 5 : 1,
+            minLines: widget.isDescription ? 5 : 1,
             controller: widget.controler,
             obscureText: widget.isPassword ? obscureTextState : false,
-            keyboardType: widget.keyboardType,
-            inputFormatters: widget.inputFormatters,
+            // keyboardType: widget.keyboardType,
+            // inputFormatters: widget.inputFormatters,
             readOnly: widget.readOnly,
             onTap: widget.onTap,
             style: TextStyle(
               fontSize: 16,
               color: AppColors.textColor,
-              fontFamily: 'Poppins',
+              fontFamily: 'Spline Sans',
             ),
             decoration: InputDecoration(
               filled: true,
@@ -65,13 +60,13 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
               errorText: widget.errorText,
               errorStyle: TextStyle(
                 fontSize: 9,
-                fontFamily: 'Poppins',
+                fontFamily: 'Spline Sans',
                 color: Colors.red,
                 fontWeight: FontWeight.bold,
               ),
               hintText: widget.hintText,
               hintStyle: TextStyle(
-                fontFamily: 'Poppins',
+                fontFamily: 'Spline Sans',
                 fontSize: 16,
                 color: AppColors.textColor,
               ),

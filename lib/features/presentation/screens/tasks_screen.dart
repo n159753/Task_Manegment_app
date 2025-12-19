@@ -3,11 +3,14 @@ import 'package:get_storage/get_storage.dart';
 import 'package:tasky/core/colors/colors.dart';
 import 'package:tasky/features/data/model/tasks_model.dart';
 import 'package:tasky/features/presentation/screens/add_task_screen.dart';
+import 'package:tasky/features/presentation/screens/profile_screen.dart';
 import 'package:tasky/features/presentation/screens/task_details_screen.dart';
 import 'package:tasky/features/presentation/widgets/appbar_widget.dart';
 import 'package:tasky/features/presentation/widgets/list_view_widget.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:tasky/features/presentation/widgets/navbar.widget.dart';
+import 'package:tasky/features/presentation/widgets/text_widget.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
@@ -17,6 +20,7 @@ class TasksScreen extends StatefulWidget {
 }
 
 class _TasksScreenState extends State<TasksScreen> {
+  //to fetch tasks for a particuler user(who signed in)
   final String userId = FirebaseAuth.instance.currentUser!.uid;
   final box = GetStorage();
 
@@ -28,6 +32,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
   @override
   Widget build(BuildContext context) {
+    //to fetch data from firestore
     final Stream<QuerySnapshot> _tasksStream = FirebaseFirestore.instance
         .collection('tasks')
         .where('userId', isEqualTo: userId)
@@ -59,20 +64,23 @@ class _TasksScreenState extends State<TasksScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AddTaskScreen()),
+                MaterialPageRoute(builder: (_) => AddTaskScreen()),
               );
             },
             child: const Icon(Icons.add, color: Colors.black),
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+
         body: StreamBuilder<QuerySnapshot>(
           stream: _tasksStream,
           builder: (context, snapshot) {
             List<Tasks> allTasks = [];
 
             if (snapshot.hasError) {
-              return const Center(child: Text("Something went wrong"));
+              return const Center(
+                child: TextWidget(text: "Something went wrong"),
+              );
             }
 
             if (snapshot.connectionState == ConnectionState.waiting) {
@@ -82,7 +90,11 @@ class _TasksScreenState extends State<TasksScreen> {
                   .toList();
 
               if (cachedTasks.isEmpty) {
-                return const Center(child: CircularProgressIndicator(color: AppColors.primaryColor,));
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryColor,
+                  ),
+                );
               }
 
               allTasks = cachedTasks;
@@ -100,14 +112,17 @@ class _TasksScreenState extends State<TasksScreen> {
                 );
               }).toList();
 
+              if (allTasks.isEmpty) {
+                return const Center(child: TextWidget(text: "No tasks exist"));
+              }
+
               //Update cach after fetching data from FireStore
               box.write('cachedTasks', allTasks.map((t) => t.toMap()).toList());
-              print("Tasks saved to cache: ${allTasks.length}");
             }
 
             return TabBarView(
               children: [
-                //all list
+                //all tasks
                 ListView(
                   children: allTasks.map((task) {
                     return ListViewWidget(
@@ -128,7 +143,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     );
                   }).toList(),
                 ),
-                // completed list
+                // completed tasks
                 ListView(
                   children: allTasks.where((task) => task.isDone).map((task) {
                     return ListViewWidget(
@@ -149,10 +164,9 @@ class _TasksScreenState extends State<TasksScreen> {
                     );
                   }).toList(),
                 ),
-                // pending list
+                // pending tasks
                 ListView(
-                  children:
-                      allTasks.where((task) => !task.isDone).map((task) {
+                  children: allTasks.where((task) => !task.isDone).map((task) {
                     return ListViewWidget(
                       title: task.title,
                       description: task.description,
@@ -173,6 +187,22 @@ class _TasksScreenState extends State<TasksScreen> {
                 ),
               ],
             );
+          },
+        ),
+
+        bottomNavigationBar: NavbarWidget(
+          currentIndex: 0,
+          onTap: (index) {
+            if (index == 0) {
+            } else if (index == 1) {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ProfileScreen(),
+                ),
+                (route) => false,
+              );
+            }
           },
         ),
       ),

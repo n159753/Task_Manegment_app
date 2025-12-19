@@ -29,7 +29,7 @@ class ButtonWidget extends StatelessWidget {
       child: Text(
         btntxt,
         style: TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: 'Spline Sans',
           color: textColor ?? Colors.black,
           fontWeight: FontWeight.bold,
         ),

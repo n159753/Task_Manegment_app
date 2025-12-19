@@ -23,7 +23,7 @@ class TextWidget extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: TextStyle(
-        fontFamily: 'Poppins',
+        fontFamily: 'Spline Sans',
         fontSize: fontSize,
         color: color,
         fontWeight: fontWeight,

@@ -4,7 +4,13 @@ import 'package:tasky/core/colors/colors.dart';
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final PreferredSizeWidget? bottom;
-  const AppBarWidget({super.key, required this.title, this.bottom});
+  final double? fontsize;
+  const AppBarWidget({
+    super.key,
+    required this.title,
+    this.bottom,
+    this.fontsize,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +21,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         title,
         style: TextStyle(
           color: Colors.white,
-          fontFamily: 'Poppins',
-          fontSize: 18,
+          fontFamily: 'Spline Sans',
+          fontSize: fontsize ?? 18,
           fontWeight: FontWeight.w500,
         ),
       ),

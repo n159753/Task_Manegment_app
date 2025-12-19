@@ -35,6 +35,7 @@ class Tasks {
     return Tasks(
       map["title"],
       map["description"],
+      //to be showed in textformfield
       DateTime.parse(map["date"]),
       map["userId"],
       map["isDone"] ?? false,
@@ -43,4 +44,3 @@ class Tasks {
     );
   }
 }
-

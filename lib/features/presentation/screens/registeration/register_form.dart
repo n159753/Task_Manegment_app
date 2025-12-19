@@ -75,7 +75,7 @@ class _RegFormState extends State<RegistrationForm> {
             }
             if (_passwordController.text != _confirmController.text) {
               setState(() {
-                confirmPassErrors = "Password don't match";
+                confirmPassErrors = "Passwords don't match";
               });
             }
           }

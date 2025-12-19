@@ -10,8 +10,7 @@ import 'package:tasky/features/presentation/screens/onboarding_screen.dart';
 import 'package:tasky/features/presentation/screens/tasks_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-
-   SplashScreen({super.key});
+  SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -22,9 +21,7 @@ class _SplashScreenState extends State<SplashScreen> {
   bool isFirstTime = true;
   Widget nextScreen = LoginScreen();
 
-  
-
-   @override
+  @override
   void initState() {
     super.initState();
     isFirstTime = box.read('isFirstTime') ?? true;
@@ -37,9 +34,7 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       nextScreen = LoginScreen();
     }
-  
   }
-  
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
             AnimatedDefaultTextStyle(
               child: Text("Taskly"),
               style: TextStyle(
-                fontFamily: 'Poppins',
+                fontFamily: 'Spline Sans',
                 color: Colors.white,
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
@@ -73,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen> {
       splashTransition: SplashTransition.fadeTransition,
       pageTransitionType: PageTransitionType.fade,
       backgroundColor: AppColors.backgroundColor,
-      nextScreen:nextScreen,
+      nextScreen: nextScreen,
     );
   }
 }

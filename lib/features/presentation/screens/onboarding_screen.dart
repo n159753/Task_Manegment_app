@@ -6,15 +6,14 @@ import 'package:tasky/features/presentation/screens/login/login_screen.dart';
 import 'package:tasky/features/presentation/widgets/appbar_widget.dart';
 import 'package:tasky/features/presentation/widgets/button_widget.dart';
 import 'package:tasky/features/presentation/widgets/text_widget.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OnboardingScreen extends StatelessWidget {
-  
-   OnboardingScreen({super.key});
+  OnboardingScreen({super.key});
   final box = GetStorage();
 
   @override
   Widget build(BuildContext context) {
-    
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
 
@@ -31,7 +30,7 @@ class OnboardingScreen extends StatelessWidget {
               Lottie.asset(
                 'assets/animation/Task.json',
                 width: 400,
-                height: 700,
+                height: 600,
                 fit: BoxFit.contain,
                 repeat: true,
                 animate: true,

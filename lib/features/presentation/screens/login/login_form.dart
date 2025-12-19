@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -102,6 +103,40 @@ class _RegFormState extends State<LoginForm> {
                       hintText: 'Password',
                       errorText: passwordError,
                     ),
+
+                    GestureDetector(
+                      onTap: ()
+                                          async {
+                      final email = _emailController.text.trim();
+                      if (email.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please enter your email"),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      }
+
+                      try {
+                        await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: TextWidget(text: "Reset link sent to your email"),
+                            backgroundColor: Colors.green,
+                          ),
+                        );
+                      } on FirebaseAuthException catch (e) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: TextWidget(text: "Error: ${e.message}"),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                    
+                      },
+                      child: TextWidget(text: "Forgot Password?",fontSize: 16,)),
 
                     isLoading
                         ? const Center(
